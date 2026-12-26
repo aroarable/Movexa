@@ -1,0 +1,20 @@
+{
+    "name": "Movexa",
+    "short_name": "Movexa",
+    "description": "X gönderilerindeki herkese açık videoları indir.",
+    "start_url": "../Anasayfa/index.html",
+    "scope": "../",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#090a0c",
+    "theme_color": "#090a0c",
+    "lang": "tr",
+    "icons": [
+        {
+            "src": "../PWA/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

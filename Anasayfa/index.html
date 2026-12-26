@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f6f4ef">
+    <meta name="description" content="X videolarını bağlantıyı yapıştırarak kolayca indir. Movexa web ve mobilde kullanılabilir.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Movexa — X Video İndirici">
+    <meta property="og:description" content="X video bağlantını yapıştır, videonu cihazına indir.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Movexa — X Video İndirici">
+    <meta name="twitter:description" content="X video bağlantını yapıştır, videonu cihazına indir.">
+    <title>Movexa — X Video İndirici</title>
+    <link rel="manifest" href="../PWA/Manifest.json">
+    <link rel="icon" href="../PWA/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../PWA/icon.svg">
+    <link rel="stylesheet" href="../CSS/Global.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="header">
+            <div class="container header-content">
+                <a class="logo" href="./index.html" aria-label="Movexa ana sayfa">
+                    <span class="logo-mark" aria-hidden="true">m</span>
+                    <span>movexa<span class="logo-dot">.</span></span>
+                </a>
+
+                <nav class="navigation" id="navigation" aria-label="Ana menü">
+                    <a class="nav-link active" href="#indir">Video indir</a>
+                    <a class="nav-link" href="#nasil-calisir">Nasıl çalışır?</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Koyu temaya geç" aria-pressed="false" title="Koyu temaya geç">
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                            <circle class="theme-sun" cx="10" cy="10" r="3.5" />
+                            <path class="theme-sun" d="M10 1.8v2M10 16.2v2M18.2 10h-2M3.8 10h-2m14-5.8-1.4 1.4M5.6 14.4l-1.4 1.4m11.6 0-1.4-1.4M5.6 5.6 4.2 4.2" />
+                            <path class="theme-moon" d="M16.7 12.3A7 7 0 0 1 7.7 3.3a7 7 0 1 0 9 9Z" />
+                        </svg>
+                        <span>Tema</span>
+                    </button>
+                    <button class="install-button" id="installButton" type="button">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13.5v2A1.5 1.5 0 0 0 5 17h10a1.5 1.5 0 0 0 1.5-1.5v-2" /></svg>
+                        <span class="install-label-desktop">Ana ekrana ekle</span>
+                        <span class="install-label-mobile">Yükle</span>
+                    </button>
+                    <button class="menu-button" id="menuButton" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navigation">
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" id="indir">
+                <div class="container hero-layout">
+                    <div class="hero-copy">
+                        <div class="eyebrow"><span class="eyebrow-mark">X</span> X VIDEO İNDİRİCİ</div>
+                        <h1>X videolarını<br><span>kolayca indir.</span></h1>
+                        <p class="hero-description">Gönderi bağlantısını ekle, videonu önizle ve cihazına kaydet. Üyelik ya da hesap bağlantısı gerekmez.</p>
+                        <div class="hero-points">
+                            <span><i aria-hidden="true">✓</i> Herkese açık gönderiler</span>
+                            <span><i aria-hidden="true">✓</i> Telefon ve bilgisayarda</span>
+                        </div>
+                    </div>
+
+                    <form class="download-box" id="downloadForm" novalidate>
+                        <div class="panel-heading">
+                            <span class="panel-x" aria-hidden="true">𝕏</span>
+                            <div>
+                                <p>VİDEO LİNKİ</p>
+                                <h2>Bağlantıyı yapıştır</h2>
+                            </div>
+                        </div>
+                        <label class="input-label" for="videoUrl">X gönderi bağlantısı</label>
+                        <div class="input-wrapper">
+                            <span class="x-icon" aria-hidden="true">𝕏</span>
+                            <input
+                                type="url"
+                                id="videoUrl"
+                                name="url"
+                                placeholder="https://x.com/kullanici/status/..."
+                                autocomplete="url"
+                                autocapitalize="none"
+                                spellcheck="false"
+                                aria-describedby="inputMessage"
+                                required
+                            >
+                            <button class="paste-button" id="pasteButton" type="button">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5h6M8 3h4a1 1 0 0 1 1 1v1H7V4a1 1 0 0 1 1-1ZM6 5.5h8A1.5 1.5 0 0 1 15.5 7v9A1.5 1.5 0 0 1 14 17.5H6A1.5 1.5 0 0 1 4.5 16V7A1.5 1.5 0 0 1 6 5.5Z" /></svg>
+                                Yapıştır
+                            </button>
+                        </div>
+                        <button class="download-button" id="downloadButton" type="submit">
+                            <span>Videoyu bul</span>
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+                        </button>
+                        <p class="input-note" id="inputMessage" role="status" aria-live="polite">Herkese açık bir X video gönderisinin bağlantısını gir.</p>
+
+                        <section class="result-container" id="resultContainer" aria-live="polite" hidden>
+                            <div class="result-heading">
+                                <span class="result-check" aria-hidden="true">✓</span>
+                                <div>
+                                    <h2>Videon hazır</h2>
+                                    <p>İndirmek için aşağıdaki düğmeye dokun.</p>
+                                </div>
+                            </div>
+                            <div class="result-video-wrapper">
+                                <video id="resultVideo" controls playsinline preload="metadata"></video>
+                            </div>
+                            <div class="result-video-info">
+                                <span class="result-platform">𝕏&nbsp; X VİDEOSU</span>
+                                <h3 id="resultTitle">X videosu</h3>
+                                <p id="resultAuthor">X kullanıcısı</p>
+                            </div>
+                            <div class="result-formats" id="resultFormats" aria-label="Video kalitesi"></div>
+                            <a id="resultDownload" class="result-download-button" href="#" download="movexa-x-video.mp4">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13.5v2A1.5 1.5 0 0 0 5 17h10a1.5 1.5 0 0 0 1.5-1.5v-2" /></svg>
+                                <span>Videoyu indir</span>
+                            </a>
+                        </section>
+                    </form>
+                </div>
+            </section>
+
+            <section class="how-section" id="nasil-calisir">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-kicker">NASIL ÇALIŞIR?</span>
+                            <h2>Üç adımda tamam.</h2>
+                        </div>
+                        <p>X gönderi bağlantısını kopyala, buraya ekle ve videonu indir.</p>
+                    </div>
+                    <div class="steps-grid">
+                        <article class="step-card">
+                            <span class="step-number">01</span>
+                            <h3>X’te videoyu aç</h3>
+                            <p>İndirmek istediğin herkese açık gönderinin paylaş menüsünden bağlantıyı kopyala.</p>
+                        </article>
+                        <article class="step-card">
+                            <span class="step-number">02</span>
+                            <h3>Bağlantıyı yapıştır</h3>
+                            <p>Bağlantıyı yukarıdaki alana ekle ve videoyu bul düğmesine dokun.</p>
+                        </article>
+                        <article class="step-card">
+                            <span class="step-number">03</span>
+                            <h3>Videonu indir</h3>
+                            <p>Önizlemeden sonra videonu cihazına kaydet. Mobilde ana ekrana da ekleyebilirsin.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-content">
+                <a class="logo footer-logo" href="./index.html">
+                    <span class="logo-mark" aria-hidden="true">m</span>
+                    <span>movexa<span class="logo-dot">.</span></span>
+                </a>
+                <p>© <span data-current-year>2026</span> Movexa. X, X Corp.’un markasıdır.</p>
+                <a class="footer-top" href="#indir">Başa dön ↑</a>
+            </div>
+        </footer>
+    </div>
+    <script src="../JS/Global.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
